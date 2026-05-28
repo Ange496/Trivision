@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "RobotTrieurApp",
+    "slug": "RobotTrieurApp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#0b1120"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0b1120"
+      },
+      "permissions": [
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "package": "com.robotTrieur.app"
+    },
+    "plugins": [
+    ]
+  }
+}
