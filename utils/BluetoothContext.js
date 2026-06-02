@@ -1,13 +1,5 @@
-// ============================================================
-// utils/BluetoothContext.js
-// Contexte global — État Bluetooth, commandes, historique
-// Robot Trieur App · ADJE Ange Emmanuel Stéphane
-// ============================================================
-
 import React, { createContext, useContext, useState, useRef, useCallback, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
-// import RNBluetoothClassic from 'react-native-bluetooth-classic'; // prod
 
 const BluetoothContext = createContext(null);
 
@@ -106,8 +98,7 @@ export function BluetoothProvider({ children }) {
   const sendCommand = useCallback(async (cmd) => {
     if (!isConnected) { addLog('Non connecté', 'error'); return null; }
     try {
-      // PROD: await deviceRef.current.write(cmd + '\n');
-      //       return (await deviceRef.current.read())?.trim();
+
       await new Promise(r => setTimeout(r, 100));
       const cl = ['ROUGE','VERT','BLEU'];
       const fo = ['CARRE','RECTANGLE','CERCLE'];

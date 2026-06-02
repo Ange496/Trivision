@@ -1,29 +1,15 @@
-// ============================================================
-// App.js — Robot Trieur App
-// React Native + Expo
-// Interface moderne & navigation améliorée
-// ============================================================
-
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { NavigationContainer, DarkTheme } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { StatusBar } from 'expo-status-bar';
-
 import HomeScreen from './screens/HomeScreen';
 import BluetoothScreen from './screens/BluetoothScreen';
 import ControlScreen from './screens/ControlScreen';
 import HistoryScreen from './screens/HistoryScreen';
-
 import { BluetoothProvider } from './utils/BluetoothContext';
 import { COLORS } from './utils/theme';
-
-// ── SVG ─────────────────────────────────────────────────────
 import Svg, { Path, Polyline, Circle } from 'react-native-svg';
-
-// ============================================================
-// Icônes
-// ============================================================
 
 const IconHome = ({ color, size = 22 }) => (
   <Svg
@@ -90,9 +76,6 @@ const IconHistory = ({ color, size = 22 }) => (
   </Svg>
 );
 
-// ============================================================
-// Navigation
-// ============================================================
 
 const Tab = createBottomTabNavigator();
 
@@ -108,9 +91,6 @@ const AppTheme = {
   },
 };
 
-// ============================================================
-// App
-// ============================================================
 
 export default function App() {
   return (
@@ -199,9 +179,6 @@ export default function App() {
   );
 }
 
-// ============================================================
-// Styles
-// ============================================================
 
 const styles = StyleSheet.create({
   tabBar: {

@@ -1,7 +1,3 @@
-// ============================================================
-// screens/HistoryScreen.js — Historique des tris (thème Bleu ciel + Orange)
-// ============================================================
-
 import React, { useState, useMemo, useRef } from 'react';
 import {
   View, Text, StyleSheet, FlatList,
@@ -10,7 +6,7 @@ import {
 import { useBluetooth } from '../utils/BluetoothContext';
 import Svg, { Circle, Path, Rect, Defs, LinearGradient, Stop } from 'react-native-svg';
 
-// ── Palette ────────────────────────────────────────────────
+
 const COLORS = {
   bg:          '#F0F9FF',
   bg2:         '#FFFFFF',
@@ -53,7 +49,7 @@ const FILTERS = [
   { key: 'erreur', label: 'Erreurs' },
 ];
 
-// ── Barre de progression ───────────────────────────────────
+
 function TauxBar({ taux }) {
   const pct = parseFloat(taux) || 0;
   const anim = useRef(new Animated.Value(0)).current;
@@ -82,11 +78,9 @@ function TauxBar({ taux }) {
   );
 }
 
-// ── Header amélioré avec bordures élégantes ──────────────────
 function HistoryHeader({ stats, onClear }) {
   return (
     <View style={hdrStyles.outerWrapper}>
-      {/* Bordure décorative supérieure */}
       <View style={hdrStyles.topBorder}>
         <Svg height="3" width="100%">
           <Defs>
@@ -103,7 +97,6 @@ function HistoryHeader({ stats, onClear }) {
       </View>
 
       <View style={hdrStyles.wrapper}>
-        {/* Ligne titre + bouton effacer */}
         <View style={hdrStyles.topRow}>
           <View style={hdrStyles.left}>
             <View style={hdrStyles.icon}>
@@ -134,7 +127,6 @@ function HistoryHeader({ stats, onClear }) {
           )}
         </View>
 
-        {/* Métriques intégrées avec séparateurs élégants */}
         <View style={hdrStyles.metricsContainer}>
           <View style={hdrStyles.metricsRow}>
             <View style={hdrStyles.metric}>
@@ -154,13 +146,12 @@ function HistoryHeader({ stats, onClear }) {
           </View>
         </View>
 
-        {/* Barre taux de réussite */}
         <View style={hdrStyles.tauxContainer}>
           <TauxBar taux={stats.taux} />
         </View>
       </View>
 
-      {/* Bordure décorative inférieure avec accent orange */}
+
       <View style={hdrStyles.bottomAccent}>
         <View style={hdrStyles.accentLine} />
         <View style={hdrStyles.accentDot} />
@@ -169,7 +160,6 @@ function HistoryHeader({ stats, onClear }) {
   );
 }
 
-// ── Ligne item historique ──────────────────────────────────
 function HistItem({ entry }) {
   const dot      = getColorForItem(entry.couleur);
   const isOk     = entry.ok;
@@ -200,7 +190,7 @@ function HistItem({ entry }) {
   );
 }
 
-// ── Carte couleur ──────────────────────────────────────────
+
 function ColorCard({ label, count, color }) {
   return (
     <View style={styles.colorCard}>
@@ -211,7 +201,6 @@ function ColorCard({ label, count, color }) {
   );
 }
 
-// ── Chip filtre ────────────────────────────────────────────
 function FilterChip({ label, active, onPress }) {
   return (
     <TouchableOpacity
@@ -224,7 +213,6 @@ function FilterChip({ label, active, onPress }) {
   );
 }
 
-// ── Écran ─────────────────────────────────────────────────
 export default function HistoryScreen() {
   const { history, clearHistory } = useBluetooth();
   const [filter, setFilter] = useState('all');
@@ -268,7 +256,6 @@ export default function HistoryScreen() {
         <ColorCard label="BLEU"  count={stats.bleu}  color={COLORS.bleu}  />
       </View>
 
-      {/* Filtres */}
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -284,7 +271,6 @@ export default function HistoryScreen() {
         ))}
       </ScrollView>
 
-      {/* Label section */}
       <Text style={styles.secTitle}>TRIS ENREGISTRÉS</Text>
     </>
   );
@@ -321,7 +307,7 @@ export default function HistoryScreen() {
   );
 }
 
-// ── Styles header améliorés ──────────────────────────────────
+
 const hdrStyles = StyleSheet.create({
 outerWrapper: {
   backgroundColor: COLORS.skyDeep,

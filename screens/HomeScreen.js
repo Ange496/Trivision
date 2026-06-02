@@ -1,9 +1,3 @@
-// ============================================================
-// screens/HomeScreen.js — Tableau de bord (thème Bleu ciel + Orange)
-// Version améliorée avec bordures élégantes
-// ============================================================
-
-import React, { useEffect, useRef } from 'react';
 import {
   View, Text, StyleSheet, ScrollView,
   TouchableOpacity, Animated, StatusBar,
@@ -13,7 +7,6 @@ import { useBluetooth } from '../utils/BluetoothContext';
 import { SPACING, RADIUS } from '../utils/theme';
 import Svg, { Path, Polyline, Circle, Rect, Defs, LinearGradient, Stop } from 'react-native-svg';
 
-// ── Palette bleu ciel + orange ────────────────────────────
 
 const COLORS = {
   bg:        '#F0F9FF',
@@ -48,8 +41,6 @@ function getColorForItem(couleur) {
     default:      return COLORS.textMuted;
   }
 }
-
-// ── Sous-composants ────────────────────────────────────────
 
 function StatCard({ value, label, color }) {
   return (
@@ -116,7 +107,6 @@ function RecentItem({ entry }) {
   );
 }
 
-// ── Header amélioré avec bordures élégantes (inspiré HistoryScreen) ──
 function HomeHeader({ isConnected, connectedDevice, pulse }) {
   return (
     <View style={styles.headerOuterWrapper}>
@@ -150,7 +140,7 @@ function HomeHeader({ isConnected, connectedDevice, pulse }) {
             </Svg>
           </View>
           <View>
-            <Text style={styles.hTitle}>ROBOT TRIEUR</Text>
+            <Text style={styles.hTitle}>TRIVISION</Text>
             <Text style={styles.hSub}>SYSTÈME DE TRI INTELLIGENT · v1.0</Text>
           </View>
         </View>
@@ -190,7 +180,6 @@ function HomeHeader({ isConnected, connectedDevice, pulse }) {
         </View>
       </View>
 
-      {/* Bordure décorative inférieure avec accent orange */}
       <View style={styles.headerBottomAccent}>
         <View style={styles.headerAccentLine} />
         <View style={styles.headerAccentDot} />
@@ -199,7 +188,6 @@ function HomeHeader({ isConnected, connectedDevice, pulse }) {
   );
 }
 
-// ── Écran principal ─────────────────────────────────────────────────
 
 export default function HomeScreen() {
   const nav = useNavigation();
@@ -228,11 +216,9 @@ export default function HomeScreen() {
       <View style={styles.container}>
         
         <ScrollView showsVerticalScrollIndicator={false}>
-          
-          {/* Header intégré dans ScrollView (pour garder le défilement) */}
+
           <HomeHeader isConnected={isConnected} connectedDevice={connectedDevice} pulse={pulse} />
 
-          {/* Statut connexion - style amélioré */}
           <View style={styles.statusBanner}>
             <Animated.View style={[
               styles.sDot,
@@ -315,7 +301,6 @@ export default function HomeScreen() {
             }
           />
 
-          {/* Tris récents */}
           <Text style={styles.secTitle}>TRIS RÉCENTS</Text>
           {history.length === 0
             ? (
@@ -340,7 +325,7 @@ export default function HomeScreen() {
   );
 }
 
-// ── Styles améliorés ─────────────────────────────────────────────────
+
 
 const styles = StyleSheet.create({
   container: {
@@ -348,7 +333,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.bg,
   },
 
-  // Header amélioré (style HistoryScreen)
+
   headerOuterWrapper: {
     backgroundColor: COLORS.skyDeep,
     borderBottomLeftRadius: 20,

@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "RobotTrieurApp",
-    "slug": "RobotTrieurApp",
+    "name": "TRIVISION",
+    "slug": "TRIVISION",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/log.png",
     "userInterfaceStyle": "dark",
     "splash": {
       "resizeMode": "contain",
@@ -21,7 +21,7 @@
         "android.permission.BLUETOOTH_SCAN",
         "android.permission.ACCESS_FINE_LOCATION"
       ],
-      "package": "com.robotTrieur.app"
+      "package": "com.trivision.app"
     },
     "plugins": [
     ]

@@ -1,9 +1,3 @@
-// ============================================================
-// screens/ControlScreen.js — Contrôle & Supervision robot
-// Version améliorée avec bordures élégantes (inspirée HistoryScreen)
-// CORRIGÉE - Plus d'erreur de Hook
-// ============================================================
-
 import React, { useRef, useEffect } from 'react';
 import {
   View, Text, StyleSheet, ScrollView,
@@ -12,7 +6,6 @@ import {
 import { useBluetooth } from '../utils/BluetoothContext';
 import Svg, { Polygon, Rect, Path, Polyline, Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 
-// ── Palette (cohérente avec HistoryScreen) ────────────────────────────────
 const COLORS = {
   bg:          '#F0F9FF',
   bg2:         '#FFFFFF',
@@ -39,7 +32,7 @@ const COLORS = {
 const SPACING = { xs: 4, sm: 6, md: 12, lg: 16, xl: 24 };
 const RADIUS  = { sm: 6, md: 10, lg: 14 };
 
-// ── Bouton action amélioré ──────────────────────────────────────────
+
 function ActionBtn({ label, color, onPress, disabled, icon }) {
   const sc = useRef(new Animated.Value(1)).current;
   return (
@@ -65,7 +58,6 @@ function ActionBtn({ label, color, onPress, disabled, icon }) {
   );
 }
 
-// ── Compartiment visuel amélioré ────────────────────────────────────
 function Comp({ label, count, color, isActive }) {
   const fill = useRef(new Animated.Value(Math.min(90, count * 3 + 5))).current;
   const glow = useRef(new Animated.Value(0)).current;
@@ -99,7 +91,6 @@ function Comp({ label, count, color, isActive }) {
   );
 }
 
-// ── Ligne de log améliorée ───────────────────────────────────────────
 function LogLine({ log }) {
   const c = log.type === 'success' ? COLORS.green : log.type === 'error' ? COLORS.red : COLORS.textMuted;
   return (
@@ -113,7 +104,6 @@ function LogLine({ log }) {
   );
 }
 
-// ── Header amélioré (inspiré HistoryScreen) ──────────────────────────
 function ControlHeader({ isConnected, isRunning, mode, onToggleMode }) {
   const runPulse = useRef(new Animated.Value(1)).current;
   
@@ -128,7 +118,6 @@ function ControlHeader({ isConnected, isRunning, mode, onToggleMode }) {
 
   return (
     <View style={styles.headerOuterWrapper}>
-      {/* Bordure décorative supérieure */}
       <View style={styles.headerTopBorder}>
         <Svg height="3" width="100%">
           <Defs>
@@ -177,7 +166,6 @@ function ControlHeader({ isConnected, isRunning, mode, onToggleMode }) {
         </TouchableOpacity>
       </View>
 
-      {/* Métriques intégrées */}
       <View style={styles.headerMetricsContainer}>
         <View style={styles.headerMetricsRow}>
           <View style={styles.headerMetric}>
@@ -199,7 +187,6 @@ function ControlHeader({ isConnected, isRunning, mode, onToggleMode }) {
         </View>
       </View>
 
-      {/* Bordure décorative inférieure */}
       <View style={styles.headerBottomAccent}>
         <View style={styles.headerAccentLine} />
         <View style={styles.headerAccentDot} />
@@ -208,7 +195,6 @@ function ControlHeader({ isConnected, isRunning, mode, onToggleMode }) {
   );
 }
 
-// ── Écran principal amélioré (CORRIGÉ) ──────────────────────────────────────────
 export default function ControlScreen() {
   const {
     isConnected, isRunning, mode,
@@ -216,14 +202,13 @@ export default function ControlScreen() {
     startTri, stopTri, toggleMode, resetCompartiments,
   } = useBluetooth();
 
-  // ✅ CORRECTION 1: useRef au niveau racine du composant
   const logScrollRef = useRef(null);
 
   const detColor = sensorData.detected === 'ROUGE' ? COLORS.rouge :
                   sensorData.detected === 'VERT'  ? COLORS.vert  :
                   sensorData.detected === 'BLEU'  ? COLORS.bleu  : COLORS.textMuted;
 
-  // ✅ CORRECTION 2: Fonction de défilement correctement définie
+
   const scrollToEnd = () => {
     logScrollRef.current?.scrollToEnd({ animated: true });
   };
@@ -344,7 +329,7 @@ export default function ControlScreen() {
             </Animated.View>
           )}
 
-          {/* Journal de bord amélioré - CORRIGÉ */}
+
           <View style={styles.logBox}>
             <View style={styles.logHeader}>
               <Svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke={COLORS.accent} strokeWidth={2}>
@@ -354,7 +339,6 @@ export default function ControlScreen() {
               <Text style={styles.logTitle}>JOURNAL DE BORD</Text>
             </View>
             
-            {/* ✅ CORRECTION 3: Utilisation correcte de la référence */}
             <ScrollView
               ref={logScrollRef}
               style={styles.logScroll}
@@ -378,14 +362,13 @@ export default function ControlScreen() {
   );
 }
 
-// ── Styles améliorés (inspirés HistoryScreen) ──────────────────────────
 const styles = StyleSheet.create({
   container: { 
     flex: 1, 
     backgroundColor: COLORS.bg 
   },
 
-  // Header amélioré (style HistoryScreen)
+
   headerOuterWrapper: {
     backgroundColor: COLORS.skyDeep,
     borderBottomLeftRadius: 16,
@@ -632,7 +615,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: SPACING.md,
     alignItems: 'flex-end',
-    height: 110,
+    height: 150,
   },
 
   comp: {

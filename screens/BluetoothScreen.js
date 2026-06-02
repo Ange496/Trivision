@@ -1,8 +1,3 @@
-// ============================================================
-// screens/BluetoothScreen.js — Connexion Bluetooth ESP32
-// Version améliorée avec bordures élégantes (inspirée HistoryScreen)
-// ============================================================
-
 import React, { useEffect, useRef } from 'react';
 import {
   View, Text, StyleSheet, FlatList, TouchableOpacity,
@@ -11,7 +6,6 @@ import {
 import { useBluetooth } from '../utils/BluetoothContext';
 import Svg, { Polyline, Circle, Path, Rect, Defs, LinearGradient, Stop } from 'react-native-svg';
 
-// ── Palette (cohérente avec HistoryScreen) ────────────────────────────────
 const COLORS = {
   bg:          '#F0F9FF',
   bg2:         '#FFFFFF',
@@ -35,7 +29,7 @@ const COLORS = {
 const SPACING = { sm: 6, md: 12, lg: 16, xl: 24 };
 const RADIUS  = { sm: 6, md: 10, lg: 14 };
 
-// ── Barres de signal améliorées ───────────────────────────────────────
+
 function SignalBars({ rssi }) {
   const s = rssi >= -60 ? 4 : rssi >= -70 ? 3 : rssi >= -80 ? 2 : 1;
   const h = [5, 8, 11, 14];
@@ -137,7 +131,6 @@ function Radar({ scanning }) {
   );
 }
 
-// ── Carte périphérique améliorée (style HistoryScreen) ────────────────
 function DeviceCard({ device, connected, onPress }) {
   const sc = useRef(new Animated.Value(1)).current;
   
@@ -180,11 +173,11 @@ function DeviceCard({ device, connected, onPress }) {
   );
 }
 
-// ── Header amélioré (inspiré HistoryScreen) ──────────────────────────
+// ── Header  ──────────────────────────
 function BluetoothHeader({ isConnected, connectedDevice }) {
   return (
     <View style={styles.headerOuterWrapper}>
-      {/* Bordure décorative supérieure (comme HistoryScreen) */}
+
       <View style={styles.headerTopBorder}>
         <Svg height="3" width="100%">
           <Defs>
@@ -227,7 +220,6 @@ function BluetoothHeader({ isConnected, connectedDevice }) {
         </View>
       </View>
 
-      {/* Métriques intégrées (comme HistoryScreen) */}
       <View style={styles.headerMetricsContainer}>
         <View style={styles.headerMetricsRow}>
           <View style={styles.headerMetric}>
@@ -249,7 +241,7 @@ function BluetoothHeader({ isConnected, connectedDevice }) {
         </View>
       </View>
 
-      {/* Bordure décorative inférieure avec accent orange (comme HistoryScreen) */}
+
       <View style={styles.headerBottomAccent}>
         <View style={styles.headerAccentLine} />
         <View style={styles.headerAccentDot} />
@@ -258,7 +250,7 @@ function BluetoothHeader({ isConnected, connectedDevice }) {
   );
 }
 
-// ── Écran principal amélioré ──────────────────────────────────────────
+
 export default function BluetoothScreen() {
   const { pairedDevices, isScanning, isConnected, connectedDevice, connectionInfo,
           startScan, connectDevice, disconnect } = useBluetooth();
@@ -396,14 +388,14 @@ export default function BluetoothScreen() {
   );
 }
 
-// ── Styles améliorés (inspirés HistoryScreen) ──────────────────────────
+
 const styles = StyleSheet.create({
   container: { 
     flex: 1, 
     backgroundColor: COLORS.bg 
   },
 
-  // Header amélioré (copie exacte du style HistoryScreen)
+
   headerOuterWrapper: {
  backgroundColor: COLORS.skyDeep,
   borderBottomLeftRadius: 16,
@@ -668,7 +660,6 @@ const styles = StyleSheet.create({
     paddingBottom: SPACING.xl,
   },
 
-  // Cartes périphériques (style HistoryScreen)
   devCard: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -757,7 +748,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
 
-  // État vide (style HistoryScreen)
+
   empty: {
     paddingTop: 60,
     alignItems: 'center',
@@ -780,7 +771,6 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 
-  // Carte d'informations (style HistoryScreen)
   infoCard: {
     marginHorizontal: SPACING.lg,
     marginTop: SPACING.md,

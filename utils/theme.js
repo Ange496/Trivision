@@ -1,15 +1,10 @@
-// ============================================================
-// utils/theme.js — Palette & design tokens
-// Thème sombre techno-industriel — Robot Trieur App
-// ============================================================
-
 export const COLORS = {
   bg:       '#F0F9FF',   // bleu ciel très clair
   bg2:      '#FFFFFF',
   bg3:      '#F8FBFF',
   border:   '#BAE6FD',
   border2:  '#7DD3FC',
-  accent:   '#0369A1',   // bleu ciel foncé (remplace violet/blanc)
+  accent:   '#0369A1',   // bleu ciel foncé
   text:     '#0C4A6E',
   textSub:  '#0369A1',
   textMuted:'#60a5b8',
