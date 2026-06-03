@@ -1,11 +1,11 @@
-# 🤖 Robot Trieur App — React Native + Expo
+#  Robot Trieur App — React Native + Expo
 
 Application mobile Android de contrôle et supervision du robot trieur d'objets.
 **Auteur :** ADJE ADJE Ange Emmanuel Stéphane — Licence MIAGE 2025-2026
 
 ---
 
-## 📱 Fonctionnalités
+##  Fonctionnalités
 
 | Écran | Description |
 |-------|-------------|
@@ -16,7 +16,7 @@ Application mobile Android de contrôle et supervision du robot trieur d'objets.
 
 ---
 
-## ⚙️ Installation
+##  Installation
 
 ### Prérequis
 - Node.js v18+
@@ -40,7 +40,7 @@ npx expo start
 
 ---
 
-## 🔵 Connexion Bluetooth
+##  Connexion Bluetooth
 
 1. Alimenter le robot (ESP32 allumé)
 2. Sur Android : Paramètres → Bluetooth → rechercher **RobotTrieur**
@@ -49,7 +49,7 @@ npx expo start
 
 ---
 
-## 📡 Protocole de communication (ESP32 ↔ App)
+##  Protocole de communication (ESP32 ↔ App)
 
 | Commande envoyée | Action |
 |-----------------|--------|
@@ -68,7 +68,7 @@ npx expo start
 
 ---
 
-## 🗂️ Structure du projet
+##  Structure du projet
 
 ```
 RobotTrieurApp/
@@ -87,7 +87,7 @@ RobotTrieurApp/
 
 ---
 
-## 🔧 Passage en production (vrai Bluetooth)
+##  Passage en production (vrai Bluetooth)
 
 Dans `utils/BluetoothContext.js`, décommenter les lignes marquées `// PROD:` :
 
@@ -111,7 +111,7 @@ Et commenter les blocs `// SIMULATION` correspondants.
 
 ---
 
-## 📦 Dépendances principales
+##  Dépendances principales
 
 | Package | Version | Rôle |
 |---------|---------|------|
