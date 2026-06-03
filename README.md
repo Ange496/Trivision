@@ -115,7 +115,7 @@ Et commenter les blocs `// SIMULATION` correspondants.
 
 | Package | Version | Rôle |
 |---------|---------|------|
-| expo | ~51.0.0 | Framework mobile |
+| expo | ~54.0.0 | Framework mobile |
 | react-native | 0.74.5 | Base |
 | @react-navigation/native | ^6.1.17 | Navigation |
 | @react-navigation/bottom-tabs | ^6.5.20 | Onglets |
