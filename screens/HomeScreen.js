@@ -2,6 +2,7 @@ import {
   View, Text, StyleSheet, ScrollView,
   TouchableOpacity, Animated, StatusBar,
 } from 'react-native';
+import React, { useRef, useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { useBluetooth } from '../utils/BluetoothContext';
 import { SPACING, RADIUS } from '../utils/theme';
@@ -318,7 +319,7 @@ export default function HomeScreen() {
             : history.slice(0, 5).map(e => <RecentItem key={e.id} entry={e} />)
           }
 
-          <View style={{ height: 30 }} />
+          <View style={{ height: 110 }} />
         </ScrollView>
       </View>
     </>
@@ -682,6 +683,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     borderRadius: RADIUS.lg,
     gap: SPACING.sm,
+    
   },
 
   rdot: {
@@ -726,8 +728,7 @@ const styles = StyleSheet.create({
     fontSize: 9,
     fontWeight: '600',
   },
-
-  // Vide
+  
   empty: {
     margin: SPACING.lg,
     padding: SPACING.xl,
@@ -738,6 +739,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border2,
     borderStyle: 'dashed',
     gap: SPACING.md,
+    
   },
 
   emptyIcon: {
@@ -747,11 +749,13 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.bg2,
     alignItems: 'center',
     justifyContent: 'center',
+    
   },
 
   emptyTxt: {
     color: COLORS.textMuted,
     fontSize: 12,
     textAlign: 'center',
+    paddingTop: 10,
   },
 });

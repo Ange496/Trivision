@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { NavigationContainer, DarkTheme } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -186,6 +186,7 @@ const styles = StyleSheet.create({
     left: 14,
     right: 14,
     bottom: 12,
+    
 
     height: 68,
 
