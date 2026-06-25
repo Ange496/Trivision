@@ -252,8 +252,8 @@ function BluetoothHeader({ isConnected, connectedDevice }) {
 
 
 export default function BluetoothScreen() {
-  const { pairedDevices, isScanning, isConnected, connectedDevice, connectionInfo,
-          startScan, connectDevice, disconnect } = useBluetooth();
+  const { pairedDevices, esp32Devices, isScanning, isConnected, connectedDevice, connectionInfo,
+          startScan, connectDevice, connectEsp32, disconnect } = useBluetooth();
 
   const handlePress = (device) => {
     if (isConnected && connectedDevice?.id === device.id) {
@@ -317,6 +317,13 @@ export default function BluetoothScreen() {
                       </>
                     )}
                 </TouchableOpacity>
+
+
+                {esp32Devices?.length > 0 && (
+                  <Text style={styles.esp32Label}>
+                    ESP32 trouvé{esp32Devices.length > 1 ? 's' : ''} : {esp32Devices.map(d => d.name || d.id).join(', ')}
+                  </Text>
+                )}
               </View>
 
               {/* Liste des périphériques */}
@@ -629,6 +636,15 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.bg2,
   },
 
+  connectEsp32Btn: {
+    borderColor: COLORS.orange,
+    backgroundColor: COLORS.orangeDark,
+  },
+
+  connectEsp32Txt: {
+    color: '#FFFFFF',
+  },
+
   scanBtnDisabled: {
     borderColor: COLORS.textMuted,
     opacity: 0.6,
@@ -639,6 +655,15 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     fontSize: 12,
     letterSpacing: 2,
+  },
+
+  esp32Label: {
+    marginTop: SPACING.sm,
+    fontSize: 11,
+    color: COLORS.textMuted,
+    textAlign: 'center',
+    lineHeight: 18,
+    paddingHorizontal: SPACING.md,
   },
 
   scanTxtDisabled: {

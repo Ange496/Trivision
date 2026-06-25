@@ -23,7 +23,18 @@
       ],
       "package": "com.trivision.app"
     },
-    "plugins": [
-    ]
+    "ios": {
+      "infoPlist": {
+        "NSBluetoothAlwaysUsageDescription": "L'application nécessite l'accès au Bluetooth pour se connecter au robot ESP32.",
+        "NSBluetoothPeripheralUsageDescription": "Connexion Bluetooth au robot pour le tri des objets.",
+        "NSLocationWhenInUseUsageDescription": "Nécessaire pour le scan Bluetooth sur certaines versions d'Android/iOS."
+      }
+    },
+    "plugins": [],
+    "extra": {
+      "eas": {
+        "projectId": "62d93655-ec38-47bb-89e4-61d62a2867b6"
+      }
+    }
   }
 }
